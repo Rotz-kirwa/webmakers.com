@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
+import { IndustryMarquee } from "@/components/site/IndustryMarquee";
 import { Hero } from "@/components/site/Hero";
 import { Categories } from "@/components/site/Categories";
 import { VisibilityHighlights } from "@/components/site/VisibilityHighlights";
@@ -95,6 +96,7 @@ function Index() {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
+        <IndustryMarquee />
         <Hero />
         <Categories />
         <VisibilityHighlights />

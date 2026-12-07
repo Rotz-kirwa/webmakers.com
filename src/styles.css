@@ -312,3 +312,46 @@
   animation: logo-marquee-rtl 64s linear infinite;
   will-change: transform;
 }
+
+@keyframes industry-marquee-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-industry-marquee {
+  --industry-marquee-duration: 120s;
+  animation: industry-marquee-rtl var(--industry-marquee-duration) linear infinite;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .animate-industry-marquee {
+    --industry-marquee-duration: 145s;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .industry-marquee-region:hover .animate-industry-marquee {
+    animation-play-state: paused;
+  }
+}
+
+.industry-marquee-region:focus-within .animate-industry-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industry-marquee-region {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .animate-industry-marquee {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
