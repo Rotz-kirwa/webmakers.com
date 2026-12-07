@@ -1,5 +1,24 @@
 import { ArrowRight, Star } from "lucide-react";
 
+const industryProfiles = [
+  {
+    name: "Hotels & Hospitality",
+    src: "https://i.pinimg.com/1200x/aa/44/46/aa4446a717686d7e3aff9b08e9cc13e5.jpg",
+  },
+  {
+    name: "Tourism & Travel",
+    src: "https://i.pinimg.com/1200x/20/e8/a8/20e8a87e596d07d3ce8677ffce503e29.jpg",
+  },
+  {
+    name: "E-commerce Stores",
+    src: "https://i.pinimg.com/736x/ff/0d/e2/ff0de26c8e4c56481730c912ad4fb5d5.jpg",
+  },
+  {
+    name: "Schools & Education",
+    src: "https://i.pinimg.com/736x/d1/ed/ee/d1edee28a71e310529d23886e973d4f2.jpg",
+  },
+] as const;
+
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-[#07111f] text-white">
@@ -50,14 +69,20 @@ export function Hero() {
             </a>
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-6 text-sm text-white/76">
-            <div className="flex items-center gap-2">
-              <div className="flex -space-x-2">
-                {["#0d9488", "#1d4ed8", "#0d9488", "#1d4ed8"].map((c, index) => (
+            <div className="flex items-center gap-2.5">
+              <div className="flex -space-x-2.5">
+                {industryProfiles.map((industry) => (
                   <div
-                    key={`${c}-${index}`}
-                    className="h-8 w-8 rounded-full border-2 border-white/90"
-                    style={{ background: c }}
-                  />
+                    key={industry.name}
+                    title={industry.name}
+                    className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-white/95 bg-slate-900 shadow-sm transition-transform duration-200 hover:z-10 hover:scale-110"
+                  >
+                    <img
+                      src={industry.src}
+                      alt={industry.name}
+                      className="h-full w-full object-cover object-center"
+                    />
+                  </div>
                 ))}
               </div>
               <span>
