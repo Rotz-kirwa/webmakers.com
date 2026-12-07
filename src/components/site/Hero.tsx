@@ -27,21 +27,26 @@ export function Hero() {
             customers, streamline operations, and turn opportunities into measurable business
             growth.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="/describe-your-idea" className="btn-gold">
-              Get a Website That Works 24/7 <ArrowRight className="h-4 w-4" />
+          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+            <a
+              href="/describe-your-idea"
+              className="btn-gold h-full px-2.5 py-3 text-center text-xs leading-snug sm:h-auto sm:px-[1.4rem] sm:py-[0.85rem] sm:text-base"
+            >
+              <span>Get a Website That Works 24/7</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
             </a>
             <a
               href="/contact"
-              className="btn-primary inline-flex items-center justify-center gap-2"
+              className="btn-primary h-full px-2.5 py-3 text-center text-xs leading-snug sm:h-auto sm:px-[1.4rem] sm:py-[0.85rem] sm:text-base"
             >
-              Book consultation with us now <ArrowRight className="h-4 w-4" />
+              <span>Book consultation with us now</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
             </a>
             <a
               href="#categories"
-              className="inline-flex items-center justify-center gap-2 border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-white/18"
+              className="col-span-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#eab308] bg-[#facc15] px-5 py-3 text-sm font-extrabold text-[#07111f] shadow-soft transition hover:-translate-y-0.5 hover:border-[#ca8a04] hover:bg-[#eab308] sm:w-auto sm:px-[1.4rem] sm:py-[0.85rem] sm:text-base"
             >
-              Explore Business Solutions <ArrowRight className="h-4 w-4" />
+              Explore Business Solutions <ArrowRight className="h-4 w-4 shrink-0" />
             </a>
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-6 text-sm text-white/76">
