@@ -162,14 +162,17 @@ function ClientPortrait({
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={priority ? "high" : "auto"}
-        className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        className={`h-full w-full object-cover ${
+          client.imageOrientation === "landscape" ? "object-center" : "object-top"
+        } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
       />
     </div>
   );
 }
 
 function TestimonialsPage() {
-  const [faithEdu, faithLegal, drBen, lemuel, raphael, madamGrace, robin] = clientTestimonials;
+  const [educationOnlineGroup, faithLegal, drBen, lemuel, raphael, madamGrace, robin] =
+    clientTestimonials;
   const [activeSlide, setActiveSlide] = useState(0);
   const carouselId = useId();
 
@@ -256,39 +259,39 @@ function TestimonialsPage() {
         <section id="client-stories" className="container-x py-12 sm:py-16">
           <RevealSection>
             <article className="group overflow-hidden border border-slate-200 bg-white shadow-soft transition hover:border-slate-300">
-              <div className="grid lg:grid-cols-[0.82fr_1.18fr]">
+              <div className="grid lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
                 <ClientPortrait
-                  client={faithEdu}
+                  client={educationOnlineGroup}
                   priority
-                  className="aspect-[4/5] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[25rem]"
+                  className="aspect-[3/2] w-full"
                 />
                 <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-10">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.14em] text-slate-800">
-                        {faithEdu.storyLabel}
+                        {educationOnlineGroup.storyLabel}
                       </span>
                       <span className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
-                        {faithEdu.industry}
+                        {educationOnlineGroup.industry}
                       </span>
                     </div>
 
                     <div className="mt-5">
-                      <StarRating label={faithEdu.ratingLabel} />
+                      <StarRating label={educationOnlineGroup.ratingLabel} />
                     </div>
 
                     <blockquote className="mt-5 text-lg font-semibold leading-relaxed text-slate-900 sm:text-xl">
                       <Quote className="mb-2 h-6 w-6 text-slate-300" aria-hidden="true" />
-                      &ldquo;{faithEdu.quote}&rdquo;
+                      &ldquo;{educationOnlineGroup.quote}&rdquo;
                     </blockquote>
 
                     <p className="mt-4 text-sm leading-relaxed text-slate-600">
                       <strong className="font-bold text-slate-900">Project Delivered:</strong>{" "}
-                      {faithEdu.projectDescription}
+                      {educationOnlineGroup.projectDescription}
                     </p>
 
                     <div className="mt-5 flex flex-wrap gap-2">
-                      {faithEdu.highlights.map((item) => (
+                      {educationOnlineGroup.highlights.map((item) => (
                         <span
                           key={item}
                           className="inline-flex items-center gap-1.5 rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700"
@@ -302,13 +305,15 @@ function TestimonialsPage() {
 
                   <div className="mt-8 flex flex-col gap-2 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <h2 className="text-lg font-extrabold text-slate-950">{faithEdu.name}</h2>
+                      <h2 className="text-lg font-extrabold text-slate-950">
+                        {educationOnlineGroup.name}
+                      </h2>
                       <p className="text-xs font-semibold text-slate-500">
-                        {faithEdu.roleOrTitle} · {faithEdu.project}
+                        {educationOnlineGroup.roleOrTitle} · {educationOnlineGroup.project}
                       </p>
                     </div>
                     <span className="text-xs font-semibold text-emerald-700">
-                      {faithEdu.verificationLabel}
+                      {educationOnlineGroup.verificationLabel}
                     </span>
                   </div>
                 </div>
@@ -639,10 +644,14 @@ function TestimonialsPage() {
                 >
                   {clientTestimonials.map((item) => (
                     <div key={item.id} className="w-full shrink-0 p-6 sm:p-8 lg:p-10">
-                      <div className="grid gap-6 lg:grid-cols-[15rem_1fr] lg:items-center">
+                      <div className="grid gap-6 lg:grid-cols-[18rem_1fr] lg:items-center">
                         <ClientPortrait
                           client={item}
-                          className="aspect-[4/4] w-full max-w-[15rem] rounded-lg border border-slate-200"
+                          className={`${
+                            item.imageOrientation === "landscape"
+                              ? "aspect-[3/2] max-w-[18rem]"
+                              : "aspect-[4/4] max-w-[15rem]"
+                          } w-full rounded-lg border border-slate-200`}
                         />
                         <div>
                           <div className="flex flex-wrap items-center gap-3">

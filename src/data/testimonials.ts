@@ -12,6 +12,7 @@ export interface ClientTestimonial {
   roleOrTitle: string;
   image: string | null;
   imageAlt: string;
+  imageOrientation?: "landscape" | "portrait";
   initials: string;
   project: string;
   industry: TestimonialIndustry;
@@ -25,19 +26,21 @@ export interface ClientTestimonial {
 
 export const clientTestimonials: readonly ClientTestimonial[] = [
   {
-    id: "faith-momanyi-education",
-    name: "Faith Momanyi",
-    roleOrTitle: "Founder & Academic Lead",
+    id: "education-online-group",
+    name: "Education Online Group",
+    roleOrTitle: "Business Partners & Co-Founders",
     image: "https://i.pinimg.com/736x/61/f2/62/61f2628caf1f12500fbfcfe5bc015cce.jpg",
-    imageAlt: "Faith Momanyi, founder of an enterprise e-learning platform",
-    initials: "FM",
+    imageAlt:
+      "Education Online Group business partners collaborating on an enterprise e-learning platform",
+    imageOrientation: "landscape",
+    initials: "EO",
     project: "Enterprise Education Website",
     industry: "Education & E-Learning",
     storyLabel: "Client Story",
     projectDescription:
-      "WebMakers developed an enterprise education website that allows students to access online learning materials and educational resources.",
+      "WebMakers developed an enterprise education website for Education Online Group that allows students to access online learning materials and educational resources.",
     quote:
-      "WebMakers delivered an enterprise learning platform that presents our institution professionally while making online study materials effortless for students to navigate and access across devices.",
+      "WebMakers delivered an enterprise learning platform that presents Education Online Group professionally while making online study materials effortless for students to navigate and access across devices.",
     verificationLabel: "Confirmed Client Review",
     ratingLabel: "5.0 Client Rating",
     highlights: [
