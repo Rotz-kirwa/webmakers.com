@@ -171,7 +171,7 @@ function ClientPortrait({
 }
 
 function TestimonialsPage() {
-  const [educationOnlineGroup, faithLegal, drBen, lemuel, raphael, madamGrace, robin] =
+  const [educationOnlineGroup, faithLegal, drBen, lemuel, raphael, madamGrace, elvis] =
     clientTestimonials;
   const [activeSlide, setActiveSlide] = useState(0);
   const carouselId = useId();
@@ -552,44 +552,44 @@ function TestimonialsPage() {
                 </div>
               </article>
 
-              {/* Client 7: Robin — Gym & Fitness Website */}
+              {/* Client 7: Elvis — Auto Service & Booking Website */}
               <article className="group flex flex-col justify-between overflow-hidden border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:border-slate-300 sm:p-7 lg:col-span-6">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-slate-800">
-                      {robin.storyLabel}
+                      {elvis.storyLabel}
                     </span>
-                    <span className="text-xs font-semibold text-slate-500">{robin.industry}</span>
+                    <span className="text-xs font-semibold text-slate-500">{elvis.industry}</span>
                   </div>
 
                   <div className="mt-5 flex items-center gap-4">
                     <ClientPortrait
-                      client={robin}
+                      client={elvis}
                       className="h-20 w-20 shrink-0 rounded-lg border border-slate-200"
                     />
                     <div>
-                      <h3 className="text-xl font-extrabold text-slate-950">{robin.name}</h3>
-                      <p className="text-xs font-semibold text-slate-500">{robin.roleOrTitle}</p>
-                      <p className="mt-0.5 text-xs font-bold text-slate-700">{robin.project}</p>
+                      <h3 className="text-xl font-extrabold text-slate-950">{elvis.name}</h3>
+                      <p className="text-xs font-semibold text-slate-500">{elvis.roleOrTitle}</p>
+                      <p className="mt-0.5 text-xs font-bold text-slate-700">{elvis.project}</p>
                     </div>
                   </div>
 
                   <div className="mt-4">
-                    <StarRating label={robin.ratingLabel} />
+                    <StarRating label={elvis.ratingLabel} />
                   </div>
 
                   <blockquote className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base">
-                    &ldquo;{robin.quote}&rdquo;
+                    &ldquo;{elvis.quote}&rdquo;
                   </blockquote>
                 </div>
 
                 <div className="mt-5 border-t border-slate-100 pt-4">
                   <p className="text-xs leading-relaxed text-slate-600">
                     <strong className="font-bold text-slate-900">Project Summary:</strong>{" "}
-                    {robin.projectDescription}
+                    {elvis.projectDescription}
                   </p>
                   <p className="mt-2 text-xs font-semibold text-emerald-700">
-                    {robin.verificationLabel}
+                    {elvis.verificationLabel}
                   </p>
                 </div>
               </article>

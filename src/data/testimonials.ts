@@ -4,7 +4,8 @@ export type TestimonialIndustry =
   | "Healthcare & Medical Services"
   | "E-Commerce & Entrepreneurship"
   | "Fitness & Wellness"
-  | "Education";
+  | "Education"
+  | "Automotive & Mechanical Services";
 
 export interface ClientTestimonial {
   id: string;
@@ -160,25 +161,25 @@ export const clientTestimonials: readonly ClientTestimonial[] = [
     ],
   },
   {
-    id: "robin-fitness",
-    name: "Robin",
-    roleOrTitle: "Fitness Brand Owner",
-    image: null,
-    imageAlt: "Robin, Gym & Fitness Website client avatar",
-    initials: "RB",
-    project: "Gym & Fitness Website",
-    industry: "Fitness & Wellness",
+    id: "elvis-automotive",
+    name: "Elvis",
+    roleOrTitle: "Auto Mechanic & Workshop Owner",
+    image: "https://i.pinimg.com/736x/eb/0d/b4/eb0db49c712dd569012b09817e82965c.jpg",
+    imageAlt: "Elvis, automotive mechanic and workshop owner",
+    initials: "EL",
+    project: "Auto Service & Booking Website",
+    industry: "Automotive & Mechanical Services",
     storyLabel: "Website Project",
     projectDescription:
-      "WebMakers developed a gym website to help Robin establish a professional digital presence and showcase fitness services.",
+      "WebMakers built a dedicated mechanic and auto-service website for Elvis to help him manage service bookings, digital marketing, and customer interactions as his business grows.",
     quote:
-      "Working with WebMakers was straightforward from concept to launch—our fitness brand now has a clean, credible website that showcases what we offer and strengthens our online visibility.",
+      "Having a dedicated website transformed how motorists book servicing and contact our workshop—managing appointments, marketing our mechanical services, and handling customer inquiries in one place has helped the business grow.",
     verificationLabel: "Confirmed Client Review",
     ratingLabel: "5.0 Client Rating",
     highlights: [
-      "Credible fitness brand presence",
-      "Clear service presentation",
-      "Collaborative build experience",
+      "Streamlined online service bookings",
+      "Stronger local marketing presence",
+      "Organized customer interactions",
     ],
   },
 ];
