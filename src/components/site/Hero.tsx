@@ -29,7 +29,7 @@ export function Hero() {
           </p>
           <div className="mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
             <a
-              href="/describe-your-idea"
+              href="#categories"
               className="btn-gold h-full px-2.5 py-3 text-center text-xs leading-snug sm:h-auto sm:px-[1.4rem] sm:py-[0.85rem] sm:text-base"
             >
               <span>Get a Website That Works 24/7</span>
