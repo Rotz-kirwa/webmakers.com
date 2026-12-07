@@ -12,6 +12,7 @@ import {
   PackageCheck,
   Phone,
   Puzzle,
+  Quote,
   Workflow,
 } from "lucide-react";
 import {
@@ -34,6 +35,7 @@ const links: Array<{ href: string; label: string; icon: LucideIcon }> = [
   { href: "/#packages", label: "Packages", icon: PackageCheck },
   { href: "/#addons", label: "Add-ons", icon: Puzzle },
   { href: "/#process", label: "Process", icon: Workflow },
+  { href: "/testimonials", label: "Testimonials", icon: Quote },
   { href: "/describe-your-idea", label: "Describe Your Idea", icon: Lightbulb },
   { href: "/contact", label: "Contact", icon: MessageSquare },
 ];
@@ -50,12 +52,12 @@ export function Header() {
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden items-center gap-4 md:flex lg:gap-6 xl:gap-8">
+          <nav className="hidden items-center gap-3 md:flex lg:gap-5 xl:gap-6">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-navy"
+                className="whitespace-nowrap text-sm font-medium text-muted-foreground transition-colors hover:text-navy"
               >
                 {l.label}
               </a>

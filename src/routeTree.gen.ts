@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as StartProjectRouteImport } from './routes/start-project'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as DescribeYourIdeaRouteImport } from './routes/describe-your-idea'
@@ -16,6 +17,11 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StartProjectRoute = StartProjectRouteImport.update({
   id: '/start-project',
   path: '/start-project',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/describe-your-idea': typeof DescribeYourIdeaRoute
   '/services': typeof ServicesRoute
   '/start-project': typeof StartProjectRoute
+  '/testimonials': typeof TestimonialsRoute
   '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/describe-your-idea': typeof DescribeYourIdeaRoute
   '/services': typeof ServicesRoute
   '/start-project': typeof StartProjectRoute
+  '/testimonials': typeof TestimonialsRoute
   '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/describe-your-idea': typeof DescribeYourIdeaRoute
   '/services': typeof ServicesRoute
   '/start-project': typeof StartProjectRoute
+  '/testimonials': typeof TestimonialsRoute
   '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/describe-your-idea'
     | '/services'
     | '/start-project'
+    | '/testimonials'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/describe-your-idea'
     | '/services'
     | '/start-project'
+    | '/testimonials'
     | '/admin'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/describe-your-idea'
     | '/services'
     | '/start-project'
+    | '/testimonials'
     | '/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -105,11 +117,19 @@ export interface RootRouteChildren {
   DescribeYourIdeaRoute: typeof DescribeYourIdeaRoute
   ServicesRoute: typeof ServicesRoute
   StartProjectRoute: typeof StartProjectRoute
+  TestimonialsRoute: typeof TestimonialsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/start-project': {
       id: '/start-project'
       path: '/start-project'
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   DescribeYourIdeaRoute: DescribeYourIdeaRoute,
   ServicesRoute: ServicesRoute,
   StartProjectRoute: StartProjectRoute,
+  TestimonialsRoute: TestimonialsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 export const routeTree = rootRouteImport

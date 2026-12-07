@@ -38,6 +38,11 @@ export function Footer() {
                 Web design
               </a>
             </li>
+            <li>
+              <a href="/testimonials" className="transition hover:text-navy">
+                Client testimonials
+              </a>
+            </li>
             <li>E-commerce</li>
             <li>AI automation</li>
             <li>Business systems</li>

@@ -1,4 +1,4 @@
-import { Quote, Star } from "lucide-react";
+import { ArrowRight, Quote, Star } from "lucide-react";
 
 const items = [
   {
@@ -106,6 +106,14 @@ export function Testimonials() {
             </div>
           ))}
         </div>
+      </div>
+      <div className="container-x mt-10 text-center">
+        <a
+          href="/testimonials"
+          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-navy shadow-2xs transition hover:-translate-y-0.5 hover:border-royal hover:text-royal"
+        >
+          View Client Success Stories <ArrowRight className="h-4 w-4" />
+        </a>
       </div>
     </section>
   );
