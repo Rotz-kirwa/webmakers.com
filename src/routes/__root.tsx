@@ -125,6 +125,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&display=swap",
+      },
+      {
+        rel: "stylesheet",
         href: appCss,
       },
     ],
@@ -146,11 +150,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           ],
           contact: {
             "@type": "ContactPoint",
-            telephone: "+254-747-096321",
+            telephone: "+254-791-260817",
             contactType: "Customer Service",
           },
           areaServed: "KE",
-          priceRange: "KSh 15000 - 200000",
+          priceRange: "KSh 18000 - 200000",
         }),
       },
     ],

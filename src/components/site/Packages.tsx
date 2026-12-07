@@ -4,29 +4,24 @@ import { Check, ChevronDown } from "lucide-react";
 const tiers = [
   {
     name: "Starter Website",
-    price: "KSh 15,000",
-    blurb:
-      "A clean, professional website for small businesses that need to stop looking invisible online and start building trust.",
+    price: "KSh 18,000",
+    blurb: "Get Online. Grow Your Presence. Perfect for individuals & small businesses.",
     bestFor: [
-      "New businesses",
+      "Individuals & small businesses",
       "Personal brands",
+      "New businesses",
       "Small service providers",
-      "Side hustles",
       "Simple company profiles",
     ],
     outcome:
-      "Helps customers find your business, understand what you offer, and contact you quickly through WhatsApp or phone.",
+      "Perfect for individuals and small businesses looking to get online fast with a custom modern website, secure hosting, and dedicated support.",
     features: [
-      "1–3 core pages",
-      "Mobile responsive design",
-      "Home, about, services/contact structure",
-      "Professional brand colors & layout",
-      "Contact section with clear call-to-action",
-      "WhatsApp click-to-chat button",
-      "Basic SEO setup",
-      "Fast delivery",
-      "Social media links",
-      "Google-ready business information",
+      "5 Pages (Home, About, Services, Contact)",
+      "Custom Modern Design",
+      "Mobile Responsive",
+      "Basic SEO Setup",
+      "Secure & Fast Hosting",
+      "1 Month Free Support",
     ],
     cta: "Start with Starter",
     detailGradient: "linear-gradient(135deg, #0ea5e9, #0369a1)",
@@ -71,7 +66,7 @@ const tiers = [
   },
   {
     name: "Premium Website",
-    price: "KSh 50,000+",
+    price: "KSh 50,000",
     blurb:
       "A high-converting website for businesses that need bookings, payments, product selling, dashboards, or more advanced customer workflows.",
     bestFor: [
@@ -221,7 +216,7 @@ export function Packages() {
           {tiers.map((t, index) => {
             const isEnterprise = Boolean(t.enterprise);
             const isOpen = isEnterprise || Boolean(openPackages[t.name]);
-            const previewCount = isEnterprise ? t.features.length : 4;
+            const previewCount = isEnterprise ? t.features.length : 6;
             const previewFeatures = t.features.slice(0, previewCount);
             const hiddenFeatures = t.features.slice(previewCount);
             const detailsId = `package-details-${t.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;

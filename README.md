@@ -6,7 +6,7 @@ Full-stack web platform for **WebMakers Digital Studio** — combining a high-co
 
 ## Key Features
 
-- **Public Marketing & Conversion Funnel (`/`)**: Responsive landing experience showcasing 20+ industry website categories, tiered packages (`KSh 15,000` to `KSh 100,000+`), 22 business growth add-ons, delivery timelines, client testimonials, and a floating WhatsApp quick-chat widget.
+- **Public Marketing & Conversion Funnel (`/`)**: Responsive landing experience showcasing 20+ industry website categories, tiered packages (`KSh 18,000` to `KSh 100,000+`), 22 business growth add-ons, delivery timelines, client testimonials, and a floating WhatsApp quick-chat widget.
 - **Services Catalog (`/services`)**: Deep-dive breakdown across 12 service pillars including web creation, custom business software, AI automation, e-commerce (M-Pesa & card payments), SEO, hosting, and cybersecurity.
 - **Interactive Project Planner (`/describe-your-idea`)**: Guided 6-step discovery brief (*Business → Website Type → Features → Design → Budget → Vision*) that captures client requirements and submits directly to the admin pipeline.
 - **Direct Contact & Inquiry Flow (`/contact`)**: Streamlined inquiry form with budget-to-package mapping and transactional lead + message persistence.

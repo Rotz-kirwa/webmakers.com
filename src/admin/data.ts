@@ -263,9 +263,16 @@ export const serviceCategories: ServiceCategory[] = [
 export const pricingPackages: PricingPackage[] = [
   {
     name: "Starter Website",
-    price: "KSh 15,000",
-    audience: "New businesses, small service providers, side hustles, and simple profiles.",
-    features: ["1-3 pages", "Mobile responsive", "WhatsApp button", "Basic SEO"],
+    price: "KSh 18,000",
+    audience: "Get Online. Grow Your Presence. Perfect for individuals & small businesses.",
+    features: [
+      "5 Pages (Home, About, Services, Contact)",
+      "Custom Modern Design",
+      "Mobile Responsive",
+      "Basic SEO Setup",
+      "Secure & Fast Hosting",
+      "1 Month Free Support",
+    ],
     addons: ["Google Maps", "Social links"],
     recommended: false,
     offer: "Starter launch",
@@ -281,7 +288,7 @@ export const pricingPackages: PricingPackage[] = [
   },
   {
     name: "Premium Website",
-    price: "KSh 50,000+",
+    price: "KSh 50,000",
     audience: "Businesses needing bookings, payments, catalogs, dashboards, or lead workflows.",
     features: ["E-commerce or catalog", "Booking system", "Admin dashboard", "Analytics"],
     addons: ["M-Pesa", "Blog", "Advanced SEO"],

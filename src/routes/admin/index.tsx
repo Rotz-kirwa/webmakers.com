@@ -100,8 +100,8 @@ const adminDefaultEmail = "eliudkirwa451@gmail.com";
 const adminIconUrl =
   "https://i.pinimg.com/736x/a5/04/f4/a504f4ad40f48fb0d974d4c2bad25b68.jpg?v=admin";
 const defaultHeroDraft = {
-  title: "Your Business Should Be Working Online 24/7",
-  body: "Do not let customers find your competitors first. WebMakers builds websites that make your business visible, trusted, and ready to receive bookings, orders, inquiries, and payments from anywhere.",
+  title: "Turn Your Business Into a Powerful Digital Experience.",
+  body: "Your customers are online. Your business should be too. We design and develop high-performance websites and digital solutions that build credibility, attract customers, streamline operations, and turn opportunities into measurable business growth.",
   cta: "Get a Website That Works 24/7",
 };
 

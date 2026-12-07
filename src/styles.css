@@ -299,3 +299,16 @@
 .animate-testimonial-marquee:hover {
   animation-play-state: paused;
 }
+
+@keyframes logo-marquee-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.animate-logo-marquee {
+  animation: logo-marquee-rtl 64s linear infinite;
+  will-change: transform;
+}

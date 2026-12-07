@@ -172,7 +172,7 @@ const designStyles = [
 const budgetOptions = [
   {
     name: "Starter",
-    price: "KSh 15k - 30k",
+    price: "KSh 18k - 30k",
     desc: "Clean business presence and fast launch.",
   },
   {
@@ -199,7 +199,14 @@ const budgetOptions = [
 
 const timelines = ["ASAP", "1 - 2 weeks", "2 - 4 weeks", "1 - 2 months", "Flexible"];
 
-const steps = ["Business", "Website Type", "Features", "Design", "Budget", "Vision"] as const;
+const steps = [
+  { label: "Business", shortLabel: "Business" },
+  { label: "Website Type", shortLabel: "Type" },
+  { label: "Features", shortLabel: "Features" },
+  { label: "Design", shortLabel: "Design" },
+  { label: "Budget", shortLabel: "Budget" },
+  { label: "Vision", shortLabel: "Vision" },
+] as const;
 
 type FormState = {
   businessName: string;
@@ -227,8 +234,15 @@ export const Route = createFileRoute("/describe-your-idea")({
         content:
           "Tell us about your business, features, design preferences, budget, and goals. WebMakers will create a custom website strategy and quotation tailored to your needs.",
       },
-      { name: "keywords", content: "website project planner, custom website quote, business website planning, website design process, get website quote, website builder consultation" },
-      { property: "og:title", content: "Website Project Planner - Custom Quote Builder | WebMakers" },
+      {
+        name: "keywords",
+        content:
+          "website project planner, custom website quote, business website planning, website design process, get website quote, website builder consultation",
+      },
+      {
+        property: "og:title",
+        content: "Website Project Planner - Custom Quote Builder | WebMakers",
+      },
       {
         property: "og:description",
         content:
@@ -260,7 +274,7 @@ export const Route = createFileRoute("/describe-your-idea")({
           offers: {
             "@type": "AggregateOffer",
             priceCurrency: "KES",
-            lowPrice: "15000",
+            lowPrice: "18000",
             highPrice: "200000",
             offerCount: "4",
           },
@@ -367,7 +381,7 @@ function DescribeYourIdea() {
     <div className="min-h-screen bg-[#f6f8fb] text-navy">
       <Header />
       <main>
-        <section className="relative overflow-hidden py-16 sm:py-20">
+        <section id="planner-top" className="relative overflow-hidden py-16 sm:py-20">
           <div className="container-x relative">
             <div className="mx-auto max-w-3xl text-center">
               <span className="eyebrow">Project planner</span>
@@ -381,113 +395,153 @@ function DescribeYourIdea() {
             </div>
 
             <form
-              className="mt-10 overflow-hidden border border-white/70 bg-white/80 shadow-[0_40px_100px_-45px_rgba(15,23,42,0.45)] backdrop-blur-xl"
+              className="mt-10 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_32px_80px_-40px_rgba(15,23,42,0.38)]"
               onSubmit={(event) => {
                 event.preventDefault();
                 handleSubmit();
               }}
             >
-              <div className="grid min-h-[680px] lg:grid-cols-[18rem_1fr]">
-                <aside className="border-b border-slate-200 bg-[#08111f] p-5 text-white lg:border-b-0 lg:border-r lg:border-white/10 lg:p-6">
-                  <div className="flex items-center justify-between gap-4 lg:block">
-                    <div>
-                      <p className="text-xs font-black uppercase tracking-[0.18em] text-gold">
-                        Discovery progress
-                      </p>
-                      <p className="mt-2 text-2xl font-black">{Math.round(progress)}%</p>
-                    </div>
-                    <div className="h-2 w-28 overflow-hidden rounded-full bg-white/12 lg:mt-5 lg:w-full">
+              {/* Horizontal Stepper Header */}
+              <header className="border-b border-slate-200/80 bg-[#07111f] px-4 py-4 text-white sm:px-7 sm:py-5 lg:px-9">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="rounded-full border border-royal/40 bg-royal/20 px-2.5 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-sky-300">
+                      Discovery Progress
+                    </span>
+                    <span className="text-xs font-semibold text-slate-300">
+                      Step {activeStep + 1} of {steps.length} ·{" "}
+                      <strong className="text-white">{steps[activeStep].label}</strong>
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-extrabold tabular-nums text-white sm:text-sm">
+                      {Math.round(progress)}%
+                    </span>
+                    <div className="h-1.5 w-24 overflow-hidden rounded-full bg-white/12 sm:w-36">
                       <div
-                        className="h-full rounded-full bg-[linear-gradient(135deg,var(--gold),var(--royal))] transition-all duration-500"
+                        className="h-full rounded-full bg-gradient-to-r from-[#2563eb] to-[#14b8a6] transition-all duration-500"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
                   </div>
+                </div>
 
-                  <div className="mt-7 grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
-                    {steps.map((step, index) => (
-                      <button
-                        key={step}
-                        type="button"
-                        onClick={() => setActiveStep(index)}
-                        className={`flex items-center gap-3 border px-3 py-3 text-left text-sm font-bold transition ${
-                          activeStep === index
-                            ? "border-gold bg-gold text-white shadow-[0_16px_40px_-22px_rgba(239,53,37,1)]"
-                            : "border-white/10 bg-white/5 text-white/72 hover:border-white/24 hover:bg-white/10 hover:text-white"
-                        }`}
-                      >
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-black/18 text-xs">
-                          {index + 1}
-                        </span>
-                        <span className="hidden sm:block lg:block">{step}</span>
-                      </button>
-                    ))}
+                {/* Horizontal Step Track */}
+                <nav aria-label="Project planner steps" className="relative mt-5">
+                  {/* Background & active connector bar between step centers */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-[8.33%] right-[8.33%] top-4 h-0.5 bg-white/12 sm:top-[1.125rem]"
+                  >
+                    <div
+                      className="h-full bg-gradient-to-r from-emerald-400 to-[#2563eb] transition-all duration-500"
+                      style={{
+                        width: `${(activeStep / (steps.length - 1)) * 100}%`,
+                      }}
+                    />
                   </div>
 
-                  <div className="mt-7 hidden border border-white/10 bg-white/6 p-4 text-sm leading-relaxed text-white/72 lg:block">
-                    <p className="font-bold text-white">What happens next?</p>
-                    <p className="mt-2">
-                      We review the brief, identify the right pages and systems, then send a
-                      practical quote and build strategy.
-                    </p>
-                  </div>
-                </aside>
+                  <ol className="relative grid grid-cols-6 gap-1 sm:gap-2">
+                    {steps.map((step, index) => {
+                      const isActive = activeStep === index;
+                      const isCompleted = index < activeStep;
 
-                <div className="p-5 sm:p-7 lg:p-9">
-                  <StepHeader activeStep={activeStep} />
+                      return (
+                        <li key={step.label} className="flex justify-center">
+                          <button
+                            type="button"
+                            aria-current={isActive ? "step" : undefined}
+                            onClick={() => setActiveStep(index)}
+                            className="group flex w-full flex-col items-center gap-1.5 text-center focus:outline-none"
+                          >
+                            <span
+                              className={`relative z-10 grid h-8 w-8 place-items-center rounded-full text-xs font-extrabold transition-all duration-200 sm:h-9 sm:w-9 ${
+                                isActive
+                                  ? "bg-[#2563eb] text-white ring-4 ring-[#2563eb]/25 shadow-[0_8px_20px_-4px_rgba(37,99,235,0.85)]"
+                                  : isCompleted
+                                    ? "bg-emerald-500 text-white shadow-[0_0_0_3px_rgba(16,185,129,0.18)]"
+                                    : "border border-white/18 bg-[#0f1c30] text-slate-400 group-hover:border-white/35 group-hover:bg-[#162742] group-hover:text-white"
+                              }`}
+                            >
+                              {isCompleted ? (
+                                <Check className="h-3.5 w-3.5 stroke-[2.75] sm:h-4 sm:w-4" />
+                              ) : (
+                                index + 1
+                              )}
+                            </span>
+                            <span
+                              className={`max-w-full truncate text-[0.65rem] font-bold tracking-tight transition-colors sm:text-xs ${
+                                isActive
+                                  ? "text-white"
+                                  : isCompleted
+                                    ? "text-slate-200"
+                                    : "text-slate-400 group-hover:text-slate-200"
+                              }`}
+                            >
+                              <span className="sm:hidden">{step.shortLabel}</span>
+                              <span className="hidden sm:inline">{step.label}</span>
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </nav>
+              </header>
 
-                  <div className="mt-7">
-                    {activeStep === 0 ? (
-                      <BusinessStep form={form} updateField={updateField} />
-                    ) : null}
-                    {activeStep === 1 ? (
-                      <ProjectTypeStep form={form} updateField={updateField} />
-                    ) : null}
-                    {activeStep === 2 ? (
-                      <FeaturesStep form={form} toggleFeature={toggleFeature} />
-                    ) : null}
-                    {activeStep === 3 ? <DesignStep form={form} updateField={updateField} /> : null}
-                    {activeStep === 4 ? <BudgetStep form={form} updateField={updateField} /> : null}
-                    {activeStep === 5 ? (
-                      <VisionStep
-                        form={form}
-                        updateField={updateField}
-                        submitted={submitted}
-                        submitError={submitError}
-                        isSubmitting={isSubmitting}
-                      />
-                    ) : null}
-                  </div>
+              <div className="p-5 sm:p-7 lg:p-9">
+                <StepHeader activeStep={activeStep} />
 
-                  <div className="mt-9 flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-7">
+                  {activeStep === 0 ? <BusinessStep form={form} updateField={updateField} /> : null}
+                  {activeStep === 1 ? (
+                    <ProjectTypeStep form={form} updateField={updateField} />
+                  ) : null}
+                  {activeStep === 2 ? (
+                    <FeaturesStep form={form} toggleFeature={toggleFeature} />
+                  ) : null}
+                  {activeStep === 3 ? <DesignStep form={form} updateField={updateField} /> : null}
+                  {activeStep === 4 ? <BudgetStep form={form} updateField={updateField} /> : null}
+                  {activeStep === 5 ? (
+                    <VisionStep
+                      form={form}
+                      updateField={updateField}
+                      submitted={submitted}
+                      submitError={submitError}
+                      isSubmitting={isSubmitting}
+                    />
+                  ) : null}
+                </div>
+
+                <div className="mt-9 flex items-center justify-between gap-3 border-t border-slate-200 pt-5">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={goBack}
+                    disabled={activeStep === 0}
+                    className="h-11 rounded-xl"
+                  >
+                    <ArrowLeft className="h-4 w-4" /> Back
+                  </Button>
+                  {activeStep < steps.length - 1 ? (
                     <Button
                       type="button"
-                      variant="outline"
-                      onClick={goBack}
-                      disabled={activeStep === 0}
-                      className="h-11 rounded-xl"
+                      onClick={goNext}
+                      className="h-11 rounded-xl bg-navy px-6 text-white hover:bg-royal"
                     >
-                      <ArrowLeft className="h-4 w-4" /> Back
+                      Continue <ArrowRight className="h-4 w-4" />
                     </Button>
-                    {activeStep < steps.length - 1 ? (
-                      <Button
-                        type="button"
-                        onClick={goNext}
-                        className="h-11 rounded-xl bg-navy px-6 text-white hover:bg-royal"
-                      >
-                        Continue <ArrowRight className="h-4 w-4" />
-                      </Button>
-                    ) : (
-                      <Button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="h-11 rounded-xl bg-[linear-gradient(135deg,var(--gold),var(--royal))] px-6 font-black text-white hover:brightness-105"
-                      >
-                        {isSubmitting ? "Submitting..." : "Submit Project"}{" "}
-                        <Send className="h-4 w-4" />
-                      </Button>
-                    )}
-                  </div>
+                  ) : (
+                    <Button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="h-11 rounded-xl bg-royal px-6 font-black text-white hover:brightness-105"
+                    >
+                      {isSubmitting ? "Submitting..." : "Submit Project"}{" "}
+                      <Send className="h-4 w-4" />
+                    </Button>
+                  )}
                 </div>
               </div>
             </form>
@@ -495,28 +549,63 @@ function DescribeYourIdea() {
         </section>
 
         <section className="container-x pb-20">
-          <div className="relative overflow-hidden bg-[#07111f] p-8 text-white sm:p-12">
-            <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-gold/20 blur-3xl" />
-            <div className="absolute -bottom-16 left-8 h-64 w-64 rounded-full bg-royal/30 blur-3xl" />
+          <div className="relative overflow-hidden rounded-2xl border border-slate-800/90 bg-[#07111f] p-7 text-white shadow-[0_28px_70px_-30px_rgba(7,17,31,0.7)] sm:rounded-3xl sm:p-12">
+            {/* Ambient lighting & subtle grid */}
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent" />
+              <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#2563eb]/25 blur-3xl" />
+              <div className="absolute -bottom-20 left-8 h-72 w-72 rounded-full bg-teal-500/18 blur-3xl" />
+              <div className="absolute inset-0 grid-bg opacity-25" />
+            </div>
+
             <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
-                <span className="text-xs font-black uppercase tracking-[0.18em] text-gold">
+                <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/12 px-3.5 py-1.5 text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-sky-200">
+                  <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
                   Ready when your idea is ready
                 </span>
-                <h2 className="mt-4 max-w-3xl text-3xl font-extrabold sm:text-4xl">
-                  Your business deserves more than just a website.
+
+                <h2
+                  className="mt-5 max-w-3xl text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[2.6rem]"
+                  style={{ color: "#ffffff" }}
+                >
+                  Your business deserves{" "}
+                  <span className="bg-gradient-to-r from-sky-300 to-emerald-300 bg-clip-text text-transparent">
+                    more than just a website.
+                  </span>
                 </h2>
-                <p className="mt-4 max-w-2xl text-white/76">
+
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
                   Let us create a digital experience that makes people trust your brand instantly,
                   understand your offer, and take action with confidence.
                 </p>
+
+                <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-300">
+                  {["Tailored build strategy", "Mobile-first design", "Fast turnaround"].map(
+                    (item) => (
+                      <span key={item} className="inline-flex items-center gap-1.5">
+                        <Check className="h-3.5 w-3.5 text-emerald-400" />
+                        {item}
+                      </span>
+                    ),
+                  )}
+                </div>
               </div>
-              <a
-                href="#top"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-black text-navy shadow-soft transition hover:-translate-y-1"
-              >
-                Start My Project <ArrowRight className="h-4 w-4" />
-              </a>
+
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <a
+                  href="#planner-top"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-[#07111f] shadow-[0_14px_30px_-10px_rgba(255,255,255,0.35)] transition hover:-translate-y-0.5 hover:bg-sky-50 sm:text-base"
+                >
+                  Start My Project <ArrowRight className="h-4 w-4 text-royal" />
+                </a>
+                <a
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/8 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:border-white/35 hover:bg-white/14"
+                >
+                  Book a Quick Consult
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -879,7 +968,9 @@ function ChoiceCard({
       >
         <Icon className={`h-6 w-6 ${selected ? "text-white" : "text-royal"}`} />
       </div>
-      <h4 className="mt-4 text-base font-black">{title}</h4>
+      <h4 className={`mt-4 text-base font-black ${selected ? "text-white" : "text-navy"}`}>
+        {title}
+      </h4>
       <p
         className={`mt-2 text-sm leading-relaxed ${selected ? "text-white/78" : "text-muted-foreground"}`}
       >

@@ -30,9 +30,9 @@ const websiteTypes = [
 ];
 
 const budgetRanges = [
-  "KSh 15,000 - 30,000",
+  "KSh 18,000 - 30,000",
   "KSh 30,000 - 50,000",
-  "KSh 50,000+",
+  "KSh 50,000 - 100,000",
   "Enterprise: KSh 100,000 - 200,000",
   "I need guidance",
 ];
@@ -77,7 +77,7 @@ export const Route = createFileRoute("/contact")({
           mainEntity: {
             "@type": "LocalBusiness",
             name: "WebMakers",
-            telephone: "+254-747-096321",
+            telephone: "+254-791-260817",
             email: "hello@webmakers.com",
             areaServed: "KE",
           },
@@ -121,7 +121,7 @@ function Contact() {
           phone: form.phone.trim(),
           email: form.email.trim() || "not provided",
           serviceType: form.websiteType,
-          packageInterest: form.budget.includes("15,000")
+          packageInterest: form.budget.includes("18,000")
             ? "Starter Website"
             : form.budget.includes("30,000")
               ? "Business Website"
@@ -291,8 +291,13 @@ function Contact() {
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <ContactCard icon={Phone} label="Call" value="+254 747 096321" />
-                <ContactCard icon={Mail} label="Email" value="hello@webmakers.com" />
+                <ContactCard icon={Phone} label="Call" value="0791 260 817" href="tel:0791260817" />
+                <ContactCard
+                  icon={Mail}
+                  label="Email"
+                  value="hello@webmakers.com"
+                  href="mailto:hello@webmakers.com"
+                />
                 <ContactCard icon={Clock} label="Response time" value="Within 1 minute" />
                 <ContactCard icon={MapPin} label="Location" value="Nairobi, Kenya & remotely" />
               </div>
@@ -352,16 +357,24 @@ function ContactCard({
   icon: Icon,
   label,
   value,
+  href,
 }: {
   icon: typeof Phone;
   label: string;
   value: string;
+  href?: string;
 }) {
   return (
     <div className="rounded-2xl border border-border bg-white/75 p-4 shadow-soft backdrop-blur">
       <Icon className="h-5 w-5" style={{ color: "var(--royal)" }} />
       <p className="mt-3 text-xs font-bold uppercase text-muted-foreground">{label}</p>
-      <p className="mt-1 font-semibold text-navy">{value}</p>
+      {href ? (
+        <a href={href} className="mt-1 block font-semibold text-navy transition hover:text-royal">
+          {value}
+        </a>
+      ) : (
+        <p className="mt-1 font-semibold text-navy">{value}</p>
+      )}
     </div>
   );
 }

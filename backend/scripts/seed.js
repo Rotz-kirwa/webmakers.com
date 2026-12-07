@@ -72,9 +72,16 @@ const services = [
 const packages = [
   [
     "Starter Website",
-    "KSh 15,000",
-    "New businesses, small service providers, side hustles, and simple profiles.",
-    ["1-3 pages", "Mobile responsive", "WhatsApp button", "Basic SEO"],
+    "KSh 18,000",
+    "Get Online. Grow Your Presence. Perfect for individuals & small businesses.",
+    [
+      "5 Pages (Home, About, Services, Contact)",
+      "Custom Modern Design",
+      "Mobile Responsive",
+      "Basic SEO Setup",
+      "Secure & Fast Hosting",
+      "1 Month Free Support",
+    ],
     ["Google Maps", "Social links"],
     false,
     "Starter launch",
@@ -90,7 +97,7 @@ const packages = [
   ],
   [
     "Premium Website",
-    "KSh 50,000+",
+    "KSh 50,000",
     "Businesses needing bookings, payments, catalogs, dashboards, or lead workflows.",
     ["E-commerce or catalog", "Booking system", "Admin dashboard", "Analytics"],
     ["M-Pesa", "Blog", "Advanced SEO"],
@@ -114,8 +121,8 @@ const content = [
     "Hero",
     "Live",
     "Super admin",
-    "Your Business Should Be Working Online 24/7",
-    "Do not let customers find your competitors first.",
+    "Turn Your Business Into a Powerful Digital Experience.",
+    "Your customers are online. Your business should be too. We design and develop high-performance websites and digital solutions that build credibility, attract customers, streamline operations, and turn opportunities into measurable business growth.",
     "Get a Website That Works 24/7",
   ],
   ["Homepage", "Website categories", "Live", "Editor", null, null, null],
@@ -152,7 +159,7 @@ async function seed() {
       await client.query(
         `INSERT INTO pricing_packages (name, price, audience, features, addons, recommended, offer, sort_order)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
-         ON CONFLICT (name) DO UPDATE SET price = EXCLUDED.price, audience = EXCLUDED.audience`,
+         ON CONFLICT (name) DO UPDATE SET price = EXCLUDED.price, audience = EXCLUDED.audience, features = EXCLUDED.features`,
         [
           plan[0],
           plan[1],

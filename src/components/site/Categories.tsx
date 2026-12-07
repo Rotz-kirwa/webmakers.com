@@ -657,7 +657,7 @@ export function Categories() {
                         [c.name]: !current[c.name],
                       }))
                     }
-                    className="mt-5 inline-flex items-center gap-2 border border-[#d8cab8] bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-navy shadow-soft transition hover:-translate-y-0.5 hover:border-navy"
+                    className="mt-5 inline-flex items-center gap-2 border border-[#eab308] bg-[#facc15] px-4 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#07111f] shadow-soft transition hover:-translate-y-0.5 hover:border-[#ca8a04] hover:bg-[#eab308]"
                   >
                     {isExpanded ? "Show less" : "Read more"}
                     <span aria-hidden="true">{isExpanded ? "↑" : "↓"}</span>

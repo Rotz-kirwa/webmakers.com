@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { Categories } from "@/components/site/Categories";
+import { VisibilityHighlights } from "@/components/site/VisibilityHighlights";
 import { Packages } from "@/components/site/Packages";
 import { Addons } from "@/components/site/Addons";
 import { PromoBanner } from "@/components/site/PromoBanner";
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "WebMakers builds stunning, high-converting websites for restaurants, real estate, e-commerce, salons, clinics, schools, and more. Premium design, fast delivery, affordable packages starting at KSh 15,000.",
+          "WebMakers builds stunning, high-converting websites for restaurants, real estate, e-commerce, salons, clinics, schools, and more. Premium design, fast delivery, affordable packages starting at KSh 18,000.",
       },
       { name: "keywords", content: "website design, web development company, professional website builder, e-commerce website, booking system website, business website Kenya, responsive web design, website services" },
       { property: "og:title", content: "Professional Website Design for Every Business | WebMakers" },
@@ -50,7 +51,7 @@ export const Route = createFileRoute("/")({
           description: "Professional website design and web development company",
           url: "https://webmakers.com",
           areaServed: "KE",
-          priceRange: "KSh 15000 - 200000",
+          priceRange: "KSh 18000 - 200000",
           rating: {
             "@type": "AggregateRating",
             ratingValue: "4.9",
@@ -96,6 +97,7 @@ function Index() {
       <main>
         <Hero />
         <Categories />
+        <VisibilityHighlights />
         <section id="services" className="container-x py-16 lg:py-24">
           <div className="max-w-3xl">
             <span className="eyebrow">Services</span>
