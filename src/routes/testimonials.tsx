@@ -131,6 +131,20 @@ function StarRating({ label }: { label: string }) {
   );
 }
 
+function StoryBadgeRow({ client }: { client: ClientTestimonial }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/90 bg-amber-50 px-3 py-1 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-amber-950">
+        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />
+        {client.storyLabel}
+      </span>
+      <span className="inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[0.72rem] font-bold tracking-tight text-emerald-900">
+        {client.industry}
+      </span>
+    </div>
+  );
+}
+
 function ClientPortrait({
   client,
   className = "",
@@ -267,14 +281,7 @@ function TestimonialsPage() {
                 />
                 <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-10">
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-1 text-[0.68rem] font-extrabold uppercase tracking-[0.14em] text-slate-800">
-                        {educationOnlineGroup.storyLabel}
-                      </span>
-                      <span className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500">
-                        {educationOnlineGroup.industry}
-                      </span>
-                    </div>
+                    <StoryBadgeRow client={educationOnlineGroup} />
 
                     <div className="mt-5">
                       <StarRating label={educationOnlineGroup.ratingLabel} />
@@ -327,14 +334,7 @@ function TestimonialsPage() {
               {/* Client 2: Legal Services */}
               <article className="group flex flex-col justify-between overflow-hidden border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:border-slate-300 sm:p-8 lg:col-span-5">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-slate-800">
-                      {faithLegal.storyLabel}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">
-                      {faithLegal.industry}
-                    </span>
-                  </div>
+                  <StoryBadgeRow client={faithLegal} />
 
                   <div className="mt-6 flex items-center gap-4">
                     <ClientPortrait
@@ -381,12 +381,7 @@ function TestimonialsPage() {
                   />
                   <div className="flex flex-col justify-between p-6 sm:p-8">
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-sm border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-emerald-800">
-                          {drBen.storyLabel}
-                        </span>
-                        <span className="text-xs font-bold text-slate-500">{drBen.industry}</span>
-                      </div>
+                      <StoryBadgeRow client={drBen} />
 
                       <h3 className="mt-5 text-2xl font-extrabold text-slate-950">{drBen.name}</h3>
                       <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
@@ -429,14 +424,7 @@ function TestimonialsPage() {
                   />
                   <div className="flex flex-col justify-between p-6 sm:p-7">
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-slate-800">
-                          {lemuel.storyLabel}
-                        </span>
-                        <span className="text-xs font-semibold text-slate-500">
-                          {lemuel.industry}
-                        </span>
-                      </div>
+                      <StoryBadgeRow client={lemuel} />
                       <h3 className="mt-4 text-xl font-extrabold text-slate-950">{lemuel.name}</h3>
                       <p className="text-xs font-bold text-slate-600">{lemuel.project}</p>
 
@@ -465,14 +453,7 @@ function TestimonialsPage() {
               {/* Client 6: Madam Grace — School Website */}
               <article className="group flex flex-col justify-between overflow-hidden border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:border-slate-300 sm:p-7 lg:col-span-5">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-slate-800">
-                      {madamGrace.storyLabel}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">
-                      {madamGrace.industry}
-                    </span>
-                  </div>
+                  <StoryBadgeRow client={madamGrace} />
 
                   <div className="mt-5 flex items-center gap-4">
                     <ClientPortrait
@@ -513,12 +494,7 @@ function TestimonialsPage() {
               {/* Client 5: Raphael — Gym Website */}
               <article className="group flex flex-col justify-between overflow-hidden border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:border-slate-300 sm:p-7 lg:col-span-6">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-slate-800">
-                      {raphael.storyLabel}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">{raphael.industry}</span>
-                  </div>
+                  <StoryBadgeRow client={raphael} />
 
                   <div className="mt-5 flex items-center gap-4">
                     <ClientPortrait
@@ -555,12 +531,7 @@ function TestimonialsPage() {
               {/* Client 7: Elvis — Auto Service & Booking Website */}
               <article className="group flex flex-col justify-between overflow-hidden border border-slate-200 bg-white p-6 shadow-soft transition hover:-translate-y-0.5 hover:border-slate-300 sm:p-7 lg:col-span-6">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-slate-800">
-                      {elvis.storyLabel}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">{elvis.industry}</span>
-                  </div>
+                  <StoryBadgeRow client={elvis} />
 
                   <div className="mt-5 flex items-center gap-4">
                     <ClientPortrait
@@ -654,14 +625,7 @@ function TestimonialsPage() {
                           } w-full rounded-lg border border-slate-200`}
                         />
                         <div>
-                          <div className="flex flex-wrap items-center gap-3">
-                            <span className="rounded-sm border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-slate-800">
-                              {item.storyLabel}
-                            </span>
-                            <span className="text-xs font-bold text-slate-500">
-                              {item.industry}
-                            </span>
-                          </div>
+                          <StoryBadgeRow client={item} />
                           <h3 className="mt-3 text-2xl font-extrabold text-slate-950">
                             {item.name} — {item.project}
                           </h3>

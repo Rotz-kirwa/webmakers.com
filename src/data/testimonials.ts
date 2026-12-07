@@ -17,7 +17,7 @@ export interface ClientTestimonial {
   initials: string;
   project: string;
   industry: TestimonialIndustry;
-  storyLabel: "Website Project" | "Client Story";
+  storyLabel: "Client Story";
   projectDescription: string;
   quote: string;
   verificationLabel: string;
@@ -59,7 +59,7 @@ export const clientTestimonials: readonly ClientTestimonial[] = [
     initials: "FM",
     project: "Professional Advocate Website",
     industry: "Legal Services",
-    storyLabel: "Website Project",
+    storyLabel: "Client Story",
     projectDescription:
       "WebMakers created a professional website for her legal practice, establishing a credible online presence and making it easier for potential clients to discover her services.",
     quote:
@@ -103,7 +103,7 @@ export const clientTestimonials: readonly ClientTestimonial[] = [
     initials: "LM",
     project: "Enterprise E-Commerce Website",
     industry: "E-Commerce & Entrepreneurship",
-    storyLabel: "Website Project",
+    storyLabel: "Client Story",
     projectDescription:
       "WebMakers built an enterprise-grade e-commerce website designed to support online product discovery, shopping experiences, and business growth.",
     quote:
@@ -125,7 +125,7 @@ export const clientTestimonials: readonly ClientTestimonial[] = [
     initials: "RP",
     project: "Gym Website",
     industry: "Fitness & Wellness",
-    storyLabel: "Website Project",
+    storyLabel: "Client Story",
     projectDescription:
       "WebMakers created a professional website for his gym, giving the business a stronger online presence and a platform to showcase its fitness services.",
     quote:
@@ -169,7 +169,7 @@ export const clientTestimonials: readonly ClientTestimonial[] = [
     initials: "EL",
     project: "Auto Service & Booking Website",
     industry: "Automotive & Mechanical Services",
-    storyLabel: "Website Project",
+    storyLabel: "Client Story",
     projectDescription:
       "WebMakers built a dedicated mechanic and auto-service website for Elvis to help him manage service bookings, digital marketing, and customer interactions as his business grows.",
     quote:
