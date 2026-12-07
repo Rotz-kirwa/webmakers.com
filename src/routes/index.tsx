@@ -13,6 +13,8 @@ import { Testimonials } from "@/components/site/Testimonials";
 import { CTASection } from "@/components/site/CTASection";
 import { Footer } from "@/components/site/Footer";
 
+const SHOW_INDUSTRY_MARQUEE = false;
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -96,7 +98,7 @@ function Index() {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        <IndustryMarquee />
+        {SHOW_INDUSTRY_MARQUEE ? <IndustryMarquee /> : null}
         <Hero />
         <Categories />
         <VisibilityHighlights />
