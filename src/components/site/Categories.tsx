@@ -19,6 +19,8 @@ import {
   Rocket,
   Landmark,
   User,
+  Heart,
+  ExternalLink,
 } from "lucide-react";
 import { useState } from "react";
 import type { LucideIcon } from "lucide-react";
@@ -40,6 +42,7 @@ type Cat = {
   urgencyLine?: string;
   bestFor?: string[];
   ctaLabel?: string;
+  liveUrl?: string;
 };
 
 const restaurantImg = "https://i.pinimg.com/1200x/b7/50/9c/b7509c01c7585e2723c07a47d55487f1.jpg";
@@ -65,6 +68,7 @@ const personalPortfolioImg =
   "https://i.pinimg.com/1200x/2e/ef/db/2eefdb30fef275e3a51400d9c4f30b1f.jpg";
 const cleaningServicesImg =
   "https://i.pinimg.com/1200x/34/d9/00/34d9007ebc67a04d76a55fa78ba92ae6.jpg";
+const datingImg = "https://i.pinimg.com/736x/1d/d8/db/1dd8db0c0bd3a813f19ba703d329f664.jpg";
 
 const cats: Cat[] = [
   {
@@ -80,6 +84,7 @@ const cats: Cat[] = [
     urgencyLine:
       "Most customers check your business online before placing an order or visiting. If your restaurant has no strong online presence, they choose your competitor instead.",
     ctaLabel: "Get my restaurant website",
+    liveUrl: "https://generickitchen.vercel.app/",
   },
   {
     icon: Building2,
@@ -94,6 +99,7 @@ const cats: Cat[] = [
     urgencyLine:
       "Most property buyers judge credibility online before making inquiries. A weak online presence silently pushes clients toward competitors with more professional websites.",
     ctaLabel: "Get my real estate website",
+    liveUrl: "https://mividahomes.com/",
   },
   {
     icon: ShoppingBag,
@@ -128,6 +134,7 @@ const cats: Cat[] = [
       "Gift shops",
     ],
     ctaLabel: "Get my online store",
+    liveUrl: "https://www.phoneplacekenya.com/",
   },
   {
     icon: Plane,
@@ -153,6 +160,7 @@ const cats: Cat[] = [
       "Destination guides",
     ],
     ctaLabel: "Get my travel website",
+    liveUrl: "https://www.bigfoot-adventures.com/",
   },
   {
     icon: GraduationCap,
@@ -178,6 +186,7 @@ const cats: Cat[] = [
       "Driving schools",
     ],
     ctaLabel: "Get my school website",
+    liveUrl: "https://naisulaschool.ac.ke/",
   },
   {
     icon: Stethoscope,
@@ -203,6 +212,7 @@ const cats: Cat[] = [
       "Online consultations",
     ],
     ctaLabel: "Get my clinic website",
+    liveUrl: "https://www.hopkinsmedicine.org/",
   },
   {
     icon: Scissors,
@@ -228,6 +238,7 @@ const cats: Cat[] = [
       "Beauty brands",
     ],
     ctaLabel: "Get my beauty website",
+    liveUrl: "https://reinah-spa.vercel.app/",
   },
   {
     icon: Car,
@@ -253,6 +264,7 @@ const cats: Cat[] = [
       "Vehicle financing",
     ],
     ctaLabel: "Get my car dealership website",
+    liveUrl: "https://motorgram.co.ke/",
   },
   {
     icon: Truck,
@@ -276,6 +288,7 @@ const cats: Cat[] = [
       "Same-day delivery",
     ],
     ctaLabel: "Get a modern transport website that builds trust & brings more customers",
+    liveUrl: "https://easycoachkenya.com/",
   },
   {
     icon: HardHat,
@@ -298,6 +311,7 @@ const cats: Cat[] = [
       "Hardware suppliers",
     ],
     ctaLabel: "Showcase your projects professionally & win bigger construction deals",
+    liveUrl: "https://kingsmanengineering.co.ke/",
   },
   {
     icon: Hotel,
@@ -321,6 +335,7 @@ const cats: Cat[] = [
       "Holiday homes",
     ],
     ctaLabel: "Get a booking website that makes guests trust & reserve faster",
+    liveUrl: "https://air-bnb-alpha-pearl.vercel.app/",
   },
   {
     icon: PartyPopper,
@@ -346,6 +361,7 @@ const cats: Cat[] = [
       "Venue stylists",
     ],
     ctaLabel: "Get an event website that makes clients trust & book faster",
+    liveUrl: "https://events-seven-xi.vercel.app/",
   },
   {
     icon: Church,
@@ -531,6 +547,29 @@ const cats: Cat[] = [
     ],
     ctaLabel: "Build a portfolio that opens doors to opportunities & clients",
   },
+  {
+    icon: Heart,
+    name: "Dating & Matchmaking",
+    headline: "Build Real Connections With A Modern, Trustworthy Dating Platform",
+    desc: "Sleek dating, matchmaking, and social connection websites built for verified profiles, private messaging, smart matching, and member subscriptions.",
+    tone: "#ef3525",
+    img: datingImg,
+    tags: ["Member Profiles", "Smart Matching", "Private Chat"],
+    capabilityBadge: "Social & Dating Platform",
+    supportBadge: "Built for Safe Connections",
+    urgencyLine:
+      "Members only stay and subscribe on dating platforms that feel modern, safe, fast on mobile, and thoughtfully curated from the first impression.",
+    bestFor: [
+      "Dating platforms",
+      "Matchmaking agencies",
+      "Niche dating communities",
+      "Relationship clubs",
+      "Singles events & mixers",
+      "Subscription communities",
+    ],
+    ctaLabel: "Build my dating platform",
+    liveUrl: "https://valour-mauve.vercel.app/",
+  },
 ];
 
 const customizationNotes: Record<string, string> = {
@@ -574,6 +613,8 @@ const customizationNotes: Record<string, string> = {
     "For SACCOs, loan providers, fintech companies, insurance agencies, and financial service businesses that want to build trust and attract more clients online. We build product pages, application flows, repayment calculator prompts, lead forms, eligibility steps, client support paths, trust sections, and clear calls to action for serious finance inquiries.",
   "Personal Portfolio":
     "For developers, designers, creatives, freelancers, and professionals who want to showcase their skills, experience, and work professionally online. We customize a sharp personal brand site with portfolio galleries, case studies, achievements, services, contact prompts, and a story that makes you memorable.",
+  "Dating & Matchmaking":
+    "For dating platforms, curated matchmaking services, and relationship communities that want members to sign up with confidence. We build modern onboarding flows, verified member profiles, smart matching filters, real-time messaging, subscription tiers, and safety-first moderation controls.",
 };
 
 export function Categories() {
@@ -726,12 +767,25 @@ export function Categories() {
                       </div>
                     </div>
                   ) : null}
-                  <a
-                    href="/describe-your-idea"
-                    className="mt-5 inline-flex items-center gap-2 bg-navy px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-royal"
-                  >
-                    {c.ctaLabel ?? "Request this website"} <span aria-hidden="true">→</span>
-                  </a>
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <a
+                      href="/describe-your-idea"
+                      className="inline-flex items-center gap-2 bg-navy px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-royal"
+                    >
+                      {c.ctaLabel ?? "Request this website"} <span aria-hidden="true">→</span>
+                    </a>
+                    {c.liveUrl ? (
+                      <a
+                        href={c.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View live ${c.name} website example (opens in new tab)`}
+                        className="inline-flex items-center gap-2 border border-[#d8cab8] bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.16em] text-navy shadow-soft transition hover:-translate-y-0.5 hover:border-royal hover:text-royal"
+                      >
+                        View Live Site <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
               </article>
             );
