@@ -1,11 +1,13 @@
 import { useId } from "react";
+import { SantaHat } from "./ChristmasDecor";
 
 type LogoProps = {
   className?: string;
   markClassName?: string;
+  festive?: boolean;
 };
 
-export function Logo({ className = "", markClassName = "" }: LogoProps) {
+export function Logo({ className = "", markClassName = "", festive = false }: LogoProps) {
   const uid = useId().replace(/:/g, "");
   const bgGradientId = `wm-bg-${uid}`;
   const accentGradientId = `wm-accent-${uid}`;
@@ -20,6 +22,9 @@ export function Logo({ className = "", markClassName = "" }: LogoProps) {
         className={`relative grid h-10 w-10 shrink-0 place-items-center rounded-xl shadow-[0_10px_22px_-8px_rgba(29,78,216,0.6)] transition-transform duration-300 group-hover:scale-[1.03] sm:h-11 sm:w-11 ${markClassName}`}
         aria-hidden="true"
       >
+        {festive ? (
+          <SantaHat className="absolute -left-2.5 -top-3.5 z-10 h-6 w-7 -rotate-[18deg] sm:-top-4 sm:h-7 sm:w-8" />
+        ) : null}
         <svg viewBox="0 0 48 48" className="h-full w-full overflow-visible">
           <defs>
             <linearGradient

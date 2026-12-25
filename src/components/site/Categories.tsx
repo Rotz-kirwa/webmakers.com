@@ -21,9 +21,23 @@ import {
   User,
   Heart,
   ExternalLink,
+  MessageCircle,
+  Send,
 } from "lucide-react";
-import { useState } from "react";
+import { type FormEvent, useState } from "react";
 import type { LucideIcon } from "lucide-react";
+import { adminApi } from "@/admin/api";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { openWhatsAppMessage } from "@/lib/whatsapp";
 import realestate from "@/assets/showcase-realestate.jpg";
 import fashion from "@/assets/showcase-fashion.jpg";
 import salon from "@/assets/showcase-salon.jpg";
@@ -617,8 +631,128 @@ const customizationNotes: Record<string, string> = {
     "For dating platforms, curated matchmaking services, and relationship communities that want members to sign up with confidence. We build modern onboarding flows, verified member profiles, smart matching filters, real-time messaging, subscription tiers, and safety-first moderation controls.",
 };
 
+const DESIGN_STYLES = [
+  "Modern & Clean",
+  "Luxury",
+  "Corporate",
+  "Bold",
+  "Minimal",
+  "Match Live Example",
+] as const;
+
+const BUDGET_RANGES = [
+  "KSh 18,000 - 30,000 (Starter)",
+  "KSh 30,000 - 50,000 (Business)",
+  "KSh 50,000 - 100,000 (Premium)",
+  "KSh 100,000+ (Enterprise)",
+  "Guide me",
+] as const;
+
+const TIMELINES = ["ASAP", "1 - 2 weeks", "2 - 4 weeks", "Flexible"] as const;
+
+type CategoryRequestForm = {
+  name: string;
+  phone: string;
+  focus: string;
+  designStyle: string;
+  budget: string;
+  timeline: string;
+  details: string;
+};
+
+function createInitialForm(category: Cat): CategoryRequestForm {
+  return {
+    name: "",
+    phone: "",
+    focus: category.bestFor?.[0] ?? "",
+    designStyle: category.liveUrl ? "Match Live Example" : "Modern & Clean",
+    budget: BUDGET_RANGES[1],
+    timeline: TIMELINES[1],
+    details: "",
+  };
+}
+
+function buildCategoryWhatsAppMessage(category: Cat, form: CategoryRequestForm): string {
+  const lines = [
+    `Hello WebMakers! I'd like to request a *${category.name}* website (${category.ctaLabel ?? "Request this website"}).`,
+    "",
+    "*Client Details*",
+    `• Name: ${form.name.trim()}`,
+    `• Phone / WhatsApp: ${form.phone.trim()}`,
+    "",
+    "*Preferences & Requirements*",
+    ...(form.focus ? [`• Business Focus: ${form.focus}`] : []),
+    `• Design Preference: ${form.designStyle}`,
+    `• Budget Range: ${form.budget}`,
+    `• Timeline: ${form.timeline}`,
+    ...(category.liveUrl ? [`• Reference Live Site: ${category.liveUrl}`] : []),
+    ...(form.details.trim()
+      ? ["", "*What I Want / Additional Preferences*", form.details.trim()]
+      : []),
+  ];
+  return lines.join("\n");
+}
+
 export function Categories() {
   const [openCards, setOpenCards] = useState<Record<string, boolean>>({});
+  const [selectedCategory, setSelectedCategory] = useState<Cat | null>(null);
+  const [form, setForm] = useState<CategoryRequestForm | null>(null);
+  const [sentWhatsAppUrl, setSentWhatsAppUrl] = useState<string>("");
+
+  function openRequestModal(category: Cat) {
+    setSelectedCategory(category);
+    setForm(createInitialForm(category));
+    setSentWhatsAppUrl("");
+  }
+
+  function closeRequestModal() {
+    setSelectedCategory(null);
+    setForm(null);
+    setSentWhatsAppUrl("");
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!selectedCategory || !form) return;
+
+    const message = buildCategoryWhatsAppMessage(selectedCategory, form);
+    const whatsappUrl = openWhatsAppMessage(message);
+    setSentWhatsAppUrl(whatsappUrl);
+
+    const clientName = form.name.trim() || "Website visitor";
+
+    void adminApi
+      .submitPublic({
+        lead: {
+          name: clientName,
+          business: clientName,
+          phone: form.phone.trim(),
+          email: "not provided",
+          serviceType: selectedCategory.name,
+          packageInterest: form.budget,
+          budget: form.budget,
+          source: "Category WhatsApp form",
+          status: "New",
+          followUp: "Today",
+          lastMessage: form.details.trim() || `${selectedCategory.name} website request`,
+          notes: [
+            `Category: ${selectedCategory.name}`,
+            `Focus: ${form.focus || "General"}`,
+            `Style: ${form.designStyle}. Timeline: ${form.timeline}`,
+          ],
+        },
+        message: {
+          name: clientName,
+          phone: form.phone.trim(),
+          email: "",
+          subject: `${selectedCategory.name} WhatsApp inquiry from ${clientName}`,
+          body: message,
+          channel: "WhatsApp category form",
+          status: "Unread",
+        },
+      })
+      .catch(() => null);
+  }
 
   return (
     <section id="categories" className="bg-[#f7f1e8] py-24">
@@ -768,12 +902,13 @@ export function Categories() {
                     </div>
                   ) : null}
                   <div className="mt-5 flex flex-wrap items-center gap-3">
-                    <a
-                      href="/describe-your-idea"
-                      className="inline-flex items-center gap-2 bg-navy px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-royal"
+                    <button
+                      type="button"
+                      onClick={() => openRequestModal(c)}
+                      className="inline-flex cursor-pointer items-center gap-2 bg-navy px-5 py-3 text-xs font-black uppercase tracking-[0.18em] text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-royal"
                     >
                       {c.ctaLabel ?? "Request this website"} <span aria-hidden="true">→</span>
-                    </a>
+                    </button>
                     {c.liveUrl ? (
                       <a
                         href={c.liveUrl}
@@ -792,6 +927,232 @@ export function Categories() {
           })}
         </div>
       </div>
+
+      <Dialog
+        open={Boolean(selectedCategory && form)}
+        onOpenChange={(open) => {
+          if (!open) closeRequestModal();
+        }}
+      >
+        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto border-[#d8cab8] bg-[#fffdfa] p-6 sm:p-8">
+          {selectedCategory && form ? (
+            <>
+              <DialogHeader>
+                <p className="text-[0.68rem] font-black uppercase tracking-[0.18em] text-[#ef3525]">
+                  {selectedCategory.name}
+                </p>
+                <DialogTitle className="text-2xl font-black text-navy">
+                  {selectedCategory.ctaLabel ?? `Get your ${selectedCategory.name} website`}
+                </DialogTitle>
+                <DialogDescription className="text-sm text-muted-foreground">
+                  Share what you want and your preferences below. Submitting delivers your project
+                  brief directly to our WhatsApp team.
+                </DialogDescription>
+              </DialogHeader>
+
+              {sentWhatsAppUrl ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
+                >
+                  <p className="font-bold">
+                    Your {selectedCategory.name} brief is ready in WhatsApp!
+                  </p>
+                  <p className="mt-1 text-xs text-emerald-800">
+                    If WhatsApp didn&apos;t open automatically, click below to send your message
+                    now.
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a
+                      href={sentWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#16a34a] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#15803d]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      Open WhatsApp Now
+                    </a>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={closeRequestModal}
+                      className="rounded-lg"
+                    >
+                      Done
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
+
+              <form onSubmit={handleSubmit} className="mt-2 space-y-5">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy">
+                      Your Name *
+                    </span>
+                    <Input
+                      required
+                      value={form.name}
+                      onChange={(event) =>
+                        setForm((current) =>
+                          current ? { ...current, name: event.target.value } : current,
+                        )
+                      }
+                      placeholder="e.g. Jane Wanjiku"
+                      className="h-11 bg-white"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy">
+                      Phone / WhatsApp Number *
+                    </span>
+                    <Input
+                      required
+                      type="tel"
+                      value={form.phone}
+                      onChange={(event) =>
+                        setForm((current) =>
+                          current ? { ...current, phone: event.target.value } : current,
+                        )
+                      }
+                      placeholder="+254 7..."
+                      className="h-11 bg-white"
+                    />
+                  </label>
+                </div>
+
+                {selectedCategory.bestFor?.length ? (
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy">
+                      Business Type / Focus
+                    </span>
+                    <select
+                      value={form.focus}
+                      onChange={(event) =>
+                        setForm((current) =>
+                          current ? { ...current, focus: event.target.value } : current,
+                        )
+                      }
+                      className="h-11 w-full rounded-md border border-input bg-white px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    >
+                      {selectedCategory.bestFor.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                      <option value="Other">Other</option>
+                    </select>
+                  </label>
+                ) : null}
+
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy">
+                      Design Style
+                    </span>
+                    <select
+                      value={form.designStyle}
+                      onChange={(event) =>
+                        setForm((current) =>
+                          current ? { ...current, designStyle: event.target.value } : current,
+                        )
+                      }
+                      className="h-10 w-full rounded-md border border-input bg-white px-3 text-xs font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    >
+                      {DESIGN_STYLES.map((style) => (
+                        <option key={style} value={style}>
+                          {style}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy">
+                      Budget Range
+                    </span>
+                    <select
+                      value={form.budget}
+                      onChange={(event) =>
+                        setForm((current) =>
+                          current ? { ...current, budget: event.target.value } : current,
+                        )
+                      }
+                      className="h-10 w-full rounded-md border border-input bg-white px-3 text-xs font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    >
+                      {BUDGET_RANGES.map((range) => (
+                        <option key={range} value={range}>
+                          {range}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="block">
+                    <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy">
+                      Timeline
+                    </span>
+                    <select
+                      value={form.timeline}
+                      onChange={(event) =>
+                        setForm((current) =>
+                          current ? { ...current, timeline: event.target.value } : current,
+                        )
+                      }
+                      className="h-10 w-full rounded-md border border-input bg-white px-3 text-xs font-semibold shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    >
+                      {TIMELINES.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy">
+                    What You Want &amp; Preferences{" "}
+                    <span className="font-semibold normal-case tracking-normal text-muted-foreground">
+                      (Optional)
+                    </span>
+                  </span>
+                  <Textarea
+                    value={form.details}
+                    onChange={(event) =>
+                      setForm((current) =>
+                        current ? { ...current, details: event.target.value } : current,
+                      )
+                    }
+                    placeholder={`Describe the pages, colors, reference sites, or features you want for your ${selectedCategory.name.toLowerCase()} website...`}
+                    className="min-h-24 resize-none bg-white"
+                  />
+                </label>
+
+                <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={closeRequestModal}
+                    className="h-11 rounded-xl"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    className="h-11 rounded-xl bg-[#16a34a] px-6 font-black text-white shadow-soft hover:bg-[#15803d]"
+                  >
+                    <Send className="h-4 w-4" />
+                    Send Preferences to WhatsApp
+                  </Button>
+                </div>
+              </form>
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

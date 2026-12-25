@@ -48,7 +48,7 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
         <div className="container-x flex h-16 items-center justify-between">
           <a href="/#top" aria-label="WebMakers home">
-            <Logo />
+            <Logo festive />
           </a>
 
           {/* Desktop Nav */}
@@ -93,7 +93,7 @@ export function Header() {
                     Browse WebMakers sections and start your project
                   </SheetDescription>
                   <a href="/#top" onClick={() => setOpen(false)} aria-label="WebMakers home">
-                    <Logo />
+                    <Logo festive />
                   </a>
                 </SheetHeader>
 

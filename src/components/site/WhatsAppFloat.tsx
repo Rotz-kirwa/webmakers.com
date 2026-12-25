@@ -1,9 +1,6 @@
 import { ArrowUpRight, Check, PhoneCall, Send, X } from "lucide-react";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
-
-const WHATSAPP_NUMBER = "254791260817";
-const CALL_NUMBER = "0791260817";
-const CALL_DISPLAY = "0791 260 817";
+import { CALL_DISPLAY, CALL_NUMBER, openWhatsAppMessage } from "@/lib/whatsapp";
 
 const QUICK_TOPICS = [
   {
@@ -27,11 +24,6 @@ const QUICK_TOPICS = [
 ] as const;
 
 const DEFAULT_MESSAGE = QUICK_TOPICS[0].message;
-
-function buildWhatsAppUrl(text: string) {
-  const cleanText = text.trim() || DEFAULT_MESSAGE;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cleanText)}`;
-}
 
 function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -82,7 +74,7 @@ export function WhatsAppFloat() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    window.open(buildWhatsAppUrl(customMessage), "_blank", "noopener,noreferrer");
+    openWhatsAppMessage(customMessage.trim() || DEFAULT_MESSAGE);
   }
 
   return (
